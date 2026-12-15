@@ -5,13 +5,15 @@
     "start": "node ./bin/www",
     "dev": "nodemon --legacy-watch --watch app.js --watch bin --watch routes --watch lib ./bin/www",
     "test": "vitest run",
-    "db:reset": "prisma migrate reset --force && LOG_QUERIES=off node prisma/seed.js"
+    "db:reset": "prisma migrate reset --force && LOG_QUERIES=off node prisma/seed.js",
+    "postinstall": "prisma generate"
   },
   "dependencies": {
     "@prisma/adapter-pg": "7.10.1",
     "@prisma/client": "7.10.1",
     "bcryptjs": "3.0.3",
     "cookie-parser": "1.4.7",
+    "dotenv": "^18.0.10",
     "ejs": "7.0.2",
     "express": "5.3.0",
     "pg": "8.23.1"
